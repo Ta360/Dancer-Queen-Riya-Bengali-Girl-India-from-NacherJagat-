@@ -1,0 +1,6 @@
+# Private: videos, login details and play history stay on this PC
+/Riya Dancing Videos/
+/data/
+/.claude/
+__pycache__/
+*.part

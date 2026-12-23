@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dancer Queen Riya Bengali Girl from Nacherjagat Indian Lady</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23006a4e'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23f47230'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<main id="login" class="login" hidden>
+  <section class="login-brand">
+    <h1>Dancer Queen Riya Bengali Girl</h1>
+    <p>from Nacherjagat Indian Lady</p>
+  </section>
+  <section class="login-panel">
+    <button class="btn quiet theme-toggle" type="button"></button>
+    <h2>Sign in</h2>
+    <p id="login-hint"></p>
+    <div id="google-button"></div>
+    <p id="login-error" class="error" role="alert"></p>
+    <details id="setup">
+      <summary>Set up Google login (one time)</summary>
+      <ol>
+        <li>Open <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Google Cloud: OAuth clients</a>. Create a project if it asks.</li>
+        <li>Create a client of type <b>Web application</b>.</li>
+        <li>Under <b>Authorized JavaScript origins</b> add both of these:
+          <code>http://localhost</code> <code id="origin"></code></li>
+        <li>Copy the <b>Client ID</b> and paste it here. The client secret is not needed.</li>
+      </ol>
+      <form id="setup-form">
+        <label for="client-id">Client ID</label>
+        <input id="client-id" autocomplete="off" spellcheck="false" placeholder="….apps.googleusercontent.com" required>
+        <button class="btn primary">Save client ID</button>
+      </form>
+    </details>
+    <button id="guest" class="btn" type="button">Open without Google for now</button>
+  </section>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="title">
+      <h1>Dancer Queen Riya Bengali Girl</h1>
+      <p>from Nacherjagat Indian Lady</p>
+    </div>
+    <div class="account">
+      <button class="btn quiet theme-toggle" type="button"></button>
+      <img id="user-pic" alt="" width="32" height="32" referrerpolicy="no-referrer" hidden>
+      <span id="user-name"></span>
+      <button id="logout" class="btn quiet" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="stage">
+      <div class="player">
+        <div class="screen">
+          <video id="video" controls playsinline hidden></video>
+          <p id="screen-empty">Choose a song from the folder to play it here.</p>
+        </div>
+        <p id="now" class="now" aria-live="polite"></p>
+      </div>
+
+      <div class="folder" id="folder">
+        <div class="folder-head">
+          <div>
+            <h2 id="folder-name"></h2>
+            <p id="folder-count" class="muted"></p>
+          </div>
+          <button id="browse" class="btn primary" type="button">Browse videos</button>
+          <input id="file-input" type="file" accept="video/*,.mkv,.avi,.3gp,.wmv" multiple hidden>
+        </div>
+        <ul id="uploads" class="uploads" aria-live="polite"></ul>
+        <ul id="library" class="library"></ul>
+        <div class="folder-foot">
+          <span>Files you add to or remove from this folder on your PC also sync here.</span>
+          <button id="open-folder" class="btn quiet" type="button">Open folder</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="filters">
+      <h2>Playing activity</h2>
+      <div class="segmented" id="range" role="group" aria-label="Period">
+        <button type="button" data-v="today">Today</button>
+        <button type="button" data-v="7">7 days</button>
+        <button type="button" data-v="30">30 days</button>
+        <button type="button" data-v="365">12 months</button>
+      </div>
+    </div>
+
+    <dl class="tiles">
+      <div><dt>Playing now</dt><dd id="t-live"></dd></div>
+      <div><dt>Plays</dt><dd id="t-plays"></dd></div>
+      <div><dt>Time watched</dt><dd id="t-time"></dd></div>
+      <div><dt>Most played song</dt><dd id="t-top" class="text"></dd></div>
+    </dl>
+
+    <div id="legend" class="legend"></div>
+
+    <section class="charts">
+      <figure class="card dots">
+        <figcaption><h3>When each song was played</h3><p class="muted" id="dots-note"></p></figcaption>
+        <div class="plot" id="dots"></div>
+      </figure>
+      <figure class="card">
+        <figcaption><h3>Share of plays by song</h3></figcaption>
+        <div class="plot" id="pie"></div>
+      </figure>
+      <figure class="card wide">
+        <figcaption>
+          <h3>Number of plays</h3>
+          <div class="segmented" id="bucket" role="group" aria-label="Group plays by">
+            <button type="button" data-v="time">Time</button>
+            <button type="button" data-v="date">Date</button>
+            <button type="button" data-v="month">Month</button>
+          </div>
+        </figcaption>
+        <div class="plot" id="bars"></div>
+      </figure>
+    </section>
+
+    <section class="card log">
+      <h3>Play history</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>Song</th><th>Folder</th><th>Date</th><th>Time</th><th>Month</th><th class="num">Watched</th></tr></thead>
+          <tbody id="log"></tbody>
+        </table>
+      </div>
+      <p id="log-note" class="muted"></p>
+    </section>
+  </main>
+</div>
+<div id="tip" class="tip" role="status" hidden></div>
+</body>
+</html>
